@@ -164,3 +164,157 @@ if (menuToggle && mainNavigation) {
     });
 
 }
+
+/* =========================
+   LANGUAGE SWITCHER
+========================= */
+
+
+const languageToggle =
+    document.getElementById("language-toggle");
+
+
+const languageMenu =
+    document.getElementById("language-menu");
+
+
+const languageOptions =
+    document.querySelectorAll(".language-option");
+
+
+const currentLanguage =
+    document.getElementById("current-language");
+
+
+function changeLanguage(language) {
+
+
+    const elements =
+        document.querySelectorAll("[data-i18n]");
+
+
+    elements.forEach(function (element) {
+
+
+        const translationKey =
+            element.getAttribute("data-i18n");
+
+
+        if (
+            translations[language] &&
+            translations[language][translationKey]
+        ) {
+
+            element.textContent =
+                translations[language][translationKey];
+
+        }
+
+    });
+
+
+    if (currentLanguage) {
+
+        if (language === "rw") {
+
+            currentLanguage.textContent =
+                "Kinyarwanda";
+
+        } else {
+
+            currentLanguage.textContent =
+                "English";
+
+        }
+
+    }
+
+
+    document.documentElement.lang =
+        language === "rw" ? "rw" : "en";
+
+
+    localStorage.setItem(
+        "selectedLanguage",
+        language
+    );
+
+
+    if (languageMenu) {
+
+        languageMenu.classList.remove("active");
+
+    }
+
+}
+
+
+/* OPEN AND CLOSE LANGUAGE MENU */
+
+if (languageToggle) {
+
+
+    languageToggle.addEventListener(
+        "click",
+        function () {
+
+            languageMenu.classList.toggle("active");
+
+        }
+
+    );
+
+}
+
+
+/* SELECT LANGUAGE */
+
+languageOptions.forEach(
+    function (option) {
+
+
+        option.addEventListener(
+            "click",
+            function () {
+
+
+                const selectedLanguage =
+                    option.getAttribute(
+                        "data-language"
+                    );
+
+
+                changeLanguage(
+                    selectedLanguage
+                );
+
+            }
+
+        );
+
+    }
+
+);
+
+
+/* LOAD SAVED LANGUAGE */
+
+const savedLanguage =
+    localStorage.getItem(
+        "selectedLanguage"
+    );
+
+
+if (savedLanguage) {
+
+    changeLanguage(
+        savedLanguage
+    );
+
+} else {
+
+    changeLanguage(
+        "en"
+    );
+
+}
